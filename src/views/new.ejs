@@ -1,0 +1,22 @@
+<%- include('partials/header', { title: 'New Task - Task Manager' }) %>
+
+<section class="page-head">
+  <div>
+    <h1>New Task</h1>
+    <p class="muted">Add a task to the board.</p>
+  </div>
+</section>
+
+<div class="card">
+  <%- include('partials/taskForm', {
+    action: '/tasks',
+    methodOverride: null,
+    task: form,
+    priorities: priorities,
+    statuses: statuses,
+    error: error,
+    submitLabel: 'Create Task'
+  }) %>
+</div>
+
+<%- include('partials/footer') %>

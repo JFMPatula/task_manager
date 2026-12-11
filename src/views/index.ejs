@@ -1,0 +1,95 @@
+<%- include('partials/header', { title: 'Tasks - Task Manager' }) %>
+
+<% const today = new Date().toISOString().slice(0, 10); %>
+
+<section class="page-head">
+  <div>
+    <h1>Task Board</h1>
+    <p class="muted">Create, track, and organize your team's tasks.</p>
+  </div>
+  <a class="btn btn-primary" href="/tasks/new">+ New Task</a>
+</section>
+
+<section class="stats">
+  <div class="stat-card">
+    <span class="stat-value"><%= stats.total %></span>
+    <span class="stat-label">Total tasks</span>
+  </div>
+  <div class="stat-card todo">
+    <span class="stat-value"><%= stats['To Do'] %></span>
+    <span class="stat-label">To Do</span>
+  </div>
+  <div class="stat-card progress">
+    <span class="stat-value"><%= stats['In Progress'] %></span>
+    <span class="stat-label">In Progress</span>
+  </div>
+  <div class="stat-card done">
+    <span class="stat-value"><%= stats.Done %></span>
+    <span class="stat-label">Done</span>
+  </div>
+</section>
+
+<form class="filters" method="GET" action="/tasks">
+  <label>
+    Filter by status
+    <select name="status" onchange="this.form.submit()">
+      <% statuses.forEach(function (s) { %>
+        <option value="<%= s %>" <%= currentStatus === s ? 'selected' : '' %>><%= s %></option>
+      <% }); %>
+    </select>
+  </label>
+  <label>
+    Sort by
+    <select name="sort" onchange="this.form.submit()">
+      <% sortOptions.forEach(function (opt) { %>
+        <option value="<%= opt.key %>" <%= currentSort === opt.key ? 'selected' : '' %>><%= opt.label %></option>
+      <% }); %>
+    </select>
+  </label>
+  <noscript><button class="btn" type="submit">Apply</button></noscript>
+  <span class="pattern-note">Sorting is powered by the Strategy pattern.</span>
+</form>
+
+<% if (tasks.length === 0) { %>
+  <div class="empty">No tasks found. Click <strong>New Task</strong> to add one.</div>
+<% } else { %>
+  <ul class="task-list">
+    <% tasks.forEach(function (task) { %>
+      <% const overdue = task.due_date && task.due_date < today && task.status !== 'Done'; %>
+      <li class="task-card status-<%= task.status.replace(/\s+/g, '-').toLowerCase() %>">
+        <div class="task-main">
+          <div class="task-title-row">
+            <h2 class="task-title"><%= task.title %></h2>
+            <span class="badge priority-<%= task.priority.toLowerCase() %>"><%= task.priority %></span>
+            <span class="badge status-badge"><%= task.status %></span>
+          </div>
+          <% if (task.description) { %>
+            <p class="task-desc"><%= task.description %></p>
+          <% } %>
+          <div class="task-meta">
+            <span><strong>Assignee:</strong> <%= task.assignee || 'Unassigned' %></span>
+            <span class="<%= overdue ? 'overdue' : '' %>">
+              <strong>Due:</strong> <%= task.due_date || 'No due date' %><%= overdue ? ' (overdue)' : '' %>
+            </span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <form method="POST" action="/tasks/<%= task.id %>/status" class="inline-form">
+            <select name="status" onchange="this.form.submit()" title="Change status">
+              <% statuses.filter(function (s) { return s !== 'All'; }).forEach(function (s) { %>
+                <option value="<%= s %>" <%= task.status === s ? 'selected' : '' %>><%= s %></option>
+              <% }); %>
+            </select>
+          </form>
+          <a class="btn btn-small" href="/tasks/<%= task.id %>/edit">Edit</a>
+          <form method="POST" action="/tasks/<%= task.id %>?_method=DELETE" class="inline-form"
+                onsubmit="return confirm('Delete this task?');">
+            <button class="btn btn-small btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </li>
+    <% }); %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>

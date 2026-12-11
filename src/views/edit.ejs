@@ -1,0 +1,22 @@
+<%- include('partials/header', { title: 'Edit Task - Task Manager' }) %>
+
+<section class="page-head">
+  <div>
+    <h1>Edit Task</h1>
+    <p class="muted">Update the details of this task.</p>
+  </div>
+</section>
+
+<div class="card">
+  <%- include('partials/taskForm', {
+    action: '/tasks/' + task.id,
+    methodOverride: 'PUT',
+    task: task,
+    priorities: priorities,
+    statuses: statuses,
+    error: error,
+    submitLabel: 'Save Changes'
+  }) %>
+</div>
+
+<%- include('partials/footer') %>

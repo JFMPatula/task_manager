@@ -1,0 +1,56 @@
+<% if (error) { %>
+  <div class="alert"><%= error %></div>
+<% } %>
+
+<form class="task-form" method="POST" action="<%= action %>">
+  <% if (typeof methodOverride !== 'undefined' && methodOverride) { %>
+    <input type="hidden" name="_method" value="<%= methodOverride %>" />
+  <% } %>
+
+  <label class="field">
+    <span>Title *</span>
+    <input type="text" name="title" value="<%= task.title || '' %>" maxlength="200" required />
+  </label>
+
+  <label class="field">
+    <span>Description</span>
+    <textarea name="description" rows="4"><%= task.description || '' %></textarea>
+  </label>
+
+  <div class="field-row">
+    <label class="field">
+      <span>Assignee</span>
+      <input type="text" name="assignee" value="<%= task.assignee || '' %>" maxlength="120" />
+    </label>
+
+    <label class="field">
+      <span>Due date</span>
+      <input type="date" name="dueDate" value="<%= task.due_date || task.dueDate || '' %>" />
+    </label>
+  </div>
+
+  <div class="field-row">
+    <label class="field">
+      <span>Priority</span>
+      <select name="priority">
+        <% priorities.forEach(function (p) { %>
+          <option value="<%= p %>" <%= (task.priority || 'Medium') === p ? 'selected' : '' %>><%= p %></option>
+        <% }); %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <% statuses.forEach(function (s) { %>
+          <option value="<%= s %>" <%= (task.status || 'To Do') === s ? 'selected' : '' %>><%= s %></option>
+        <% }); %>
+      </select>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit"><%= submitLabel %></button>
+    <a class="btn" href="/tasks">Cancel</a>
+  </div>
+</form>
