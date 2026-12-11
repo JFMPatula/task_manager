@@ -58,9 +58,8 @@ This project implements **two patterns**. The **primary** one for the project re
   - Context: `TaskSorter`, which holds a strategy and delegates `sort()`
   - Selection: `createSortStrategy(key)` chooses the strategy from the `?sort=` query parameter
 
-See [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md) and
-[`docs/strategy-pattern-diagram.svg`](docs/strategy-pattern-diagram.svg) for the full
-explanation, code snippets, and diagram.
+The core implementation lives in `src/patterns/strategy`. The full explanation, code snippets,
+and the pattern diagram are provided in the separate **project documentation (PDF)**.
 
 ---
 
@@ -75,9 +74,11 @@ explanation, code snippets, and diagram.
 ├── .gitignore
 ├── package.json
 ├── README.md
+├── scripts/
+│   └── build-docs.js             # optional helper to regenerate documentation
 ├── sql/
 │   └── init.sql                  # schema + seed data (runs on first DB start)
-├── src/
+└── src/
 │   ├── app.js                    # Express app configuration
 │   ├── server.js                 # entry point: waits for DB, ensures schema, listens
 │   ├── config/
@@ -101,10 +102,6 @@ explanation, code snippets, and diagram.
 │   │   └── 404.ejs
 │   └── public/
 │       └── styles.css
-└── docs/
-    ├── DOCUMENTATION.md
-    ├── DOCUMENTATION.pdf
-    └── strategy-pattern-diagram.svg
 ```
 
 ---
@@ -291,12 +288,15 @@ The app automatically creates the `tasks` table and seeds sample data if the tab
 
 ## 13. Required Deliverables Checklist
 
+This repository contains the **source code, `Dockerfile`, Docker Compose file, and README**.
+The project documentation (PDF) and screenshots are submitted separately.
+
 - [x] Source code
 - [x] `Dockerfile`
 - [x] `docker-compose.yml`
-- [x] Documentation (`docs/DOCUMENTATION.md` and `docs/DOCUMENTATION.pdf`)
-- [ ] Screenshots (see `docs/SCREENSHOTS.md` for the capture checklist)
 - [x] README with build/run instructions
+- [ ] Documentation (PDF, submitted separately)
+- [ ] Screenshots (submitted separately)
 - [ ] GitHub repository link
 - [ ] YouTube demonstration video link
 
