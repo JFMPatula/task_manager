@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "docs:build": "node scripts/build-docs.js"
+    "docs:build": "node scripts/build-docs.js",
+    "evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/capture-docker-evidence.ps1"
   },
   "keywords": [
     "docker",
